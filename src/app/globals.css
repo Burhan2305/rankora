@@ -1,0 +1,151 @@
+@import "tailwindcss";
+
+@theme {
+  --color-navy: #14243a;
+  --color-navy-2: #1d3150;
+  --color-cream: #f8f7f2;
+  --color-orange: #ff7139;
+  --color-peach: #ffe1d3;
+  --color-slate: #687586;
+  /* A deeper slate and orange for small text on light surfaces (AA contrast). */
+  --color-slate-ink: #4f5b6b;
+  --color-rust: #a83c0e;
+  --color-line: #e4e1d7;
+  --color-mist: #b8c3d3;
+  --color-good: #1c7a52;
+
+  --font-display: var(--font-display-face), system-ui, sans-serif;
+  --font-sans: var(--font-display-face), system-ui, sans-serif;
+  --font-serif: var(--font-serif-face), Georgia, serif;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --shadow-sheet: 0 1px 2px rgb(20 36 58 / 0.06), 0 40px 70px -40px rgb(20 36 58 / 0.35);
+}
+
+@layer base {
+  body {
+    background: var(--color-cream);
+    color: var(--color-navy);
+    font-family: var(--font-sans);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  h1,
+  h2,
+  h3,
+  h4 {
+    text-wrap: balance;
+  }
+  ::selection {
+    background: var(--color-orange);
+    color: var(--color-navy);
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-orange);
+    outline-offset: 3px;
+  }
+}
+
+@layer components {
+  .wrap {
+    width: 100%;
+    max-width: 80rem;
+    margin-inline: auto;
+    padding-inline: clamp(1.25rem, 4vw, 3rem);
+  }
+  .display {
+    font-weight: 800;
+    letter-spacing: -0.045em;
+    line-height: 0.95;
+  }
+  .h-xl {
+    font-size: clamp(2.75rem, 1.2rem + 6vw, 6.25rem);
+  }
+  .h-l {
+    font-size: clamp(2.1rem, 1.3rem + 3.2vw, 4rem);
+  }
+  .h-m {
+    font-size: clamp(1.5rem, 1.15rem + 1.4vw, 2.25rem);
+    letter-spacing: -0.03em;
+    line-height: 1.08;
+    font-weight: 750;
+  }
+  .serif {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-weight: 400;
+  }
+  .lede {
+    font-size: clamp(1.05rem, 1rem + 0.35vw, 1.25rem);
+    max-width: 38rem;
+  }
+  .sheet {
+    background: #fff;
+    border: 1px solid var(--color-line);
+    border-radius: 6px;
+  }
+  .field {
+    width: 100%;
+    min-height: 3rem;
+    background: #fff;
+    border: 1px solid #cfcbbd;
+    border-radius: 4px;
+    padding: 0.7rem 0.85rem;
+    color: var(--color-navy);
+  }
+  .field:focus {
+    border-color: var(--color-navy);
+  }
+  .field[aria-invalid="true"] {
+    border-color: var(--color-rust);
+    background: #fff7f3;
+  }
+}
+
+/* Motion layer: nothing hides or moves unless the boot script added html.motion. */
+.motion [data-reveal] {
+  opacity: 0;
+  transform: translateY(26px);
+  transition:
+    opacity 0.8s var(--ease-out),
+    transform 0.8s var(--ease-out);
+  transition-delay: var(--d, 0ms);
+}
+.motion [data-reveal].in {
+  opacity: 1;
+  transform: none;
+}
+.motion .page-in {
+  animation: page-in 0.7s var(--ease-out) both;
+}
+@keyframes page-in {
+  from {
+    opacity: 0;
+    translate: 0 14px;
+  }
+}
+.motion .pulse-link {
+  stroke-dasharray: 4 10;
+  animation: flow 1.4s linear infinite;
+}
+@keyframes flow {
+  to {
+    stroke-dashoffset: -28;
+  }
+}
+.motion .bar-grow {
+  transform-origin: left;
+  animation: bar 1.1s var(--ease-out) both;
+}
+@keyframes bar {
+  from {
+    scale: 0 1;
+  }
+}
+
+@media print {
+  header,
+  footer,
+  .no-print {
+    display: none !important;
+  }
+}

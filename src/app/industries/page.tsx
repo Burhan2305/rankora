@@ -8,7 +8,7 @@ export default function Industries() {
   return (
     <>
       <PageHero title="Every industry searches differently" lede="The craft is shared. The questions, the risks and the pages that matter are not. Choose a field to see how our approach shifts." />
-      <section className="wrap py-16 lg:py-24"><IndustryExplorer /></section>
+      <section className="wrap py-16 lg:py-16"><IndustryExplorer /></section>
       <FinalCta title="Your market has its own searches." />
     </>
   );

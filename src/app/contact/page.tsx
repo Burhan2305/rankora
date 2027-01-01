@@ -6,7 +6,7 @@ export const metadata: Metadata = { title: "Contact", description: "Send a demo 
 export default async function Contact({ searchParams }: { searchParams: Promise<{ service?: string }> }) {
   const { service = "" } = await searchParams;
   return (
-    <section className="wrap grid gap-12 py-16 lg:grid-cols-[1fr_1.4fr] lg:py-24">
+    <section className="wrap grid gap-12 py-16 lg:grid-cols-[1fr_1.4fr] lg:py-16">
       <div>
         <h1 className="display h-l">Tell us what search should do for you</h1>
         <p className="lede mt-6 text-slate-ink">A few details help us suggest a sensible first step.</p>

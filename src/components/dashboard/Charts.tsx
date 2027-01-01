@@ -7,9 +7,9 @@ import { motionAllowed, useClient } from "@/lib/motion";
 
 type Row = (typeof monthly)[number];
 
-const axis = { tick: { fontSize: 12, fill: "#4f5b6b" }, tickLine: false, axisLine: false } as const;
-const tip = { contentStyle: { borderRadius: 4, border: "1px solid #14243a", fontSize: 13 }, cursor: { fill: "#ffe1d3", fillOpacity: 0.5 } } as const;
-const grid = <CartesianGrid stroke="#e4e1d7" vertical={false} />;
+const axis = { tick: { fontSize: 12, fill: "var(--color-slate-ink)" }, tickLine: false, axisLine: false } as const;
+const tip = { contentStyle: { borderRadius: 4, border: "1px solid var(--border-color-navy)", background: "var(--background-color-white)", fontSize: 13 }, cursor: { fill: "var(--background-color-peach)", fillOpacity: 0.5 } } as const;
+const grid = <CartesianGrid stroke="var(--color-line)" vertical={false} />;
 
 export function Panel({ title, note, children, className = "" }: { title: string; note: string; children: React.ReactNode; className?: string }) {
   return (
@@ -42,7 +42,7 @@ export function Traffic({ data, height = 260, name = "Organic sessions" }: { dat
         <XAxis dataKey="month" {...axis} />
         <YAxis {...axis} />
         <Tooltip {...tip} />
-        <Area name={name} dataKey="sessions" type="monotone" stroke="#ff7139" strokeWidth={3} fill="#ffe1d3" isAnimationActive={motionAllowed()} activeDot={{ r: 6 }} />
+        <Area name={name} dataKey="sessions" type="monotone" stroke="#ff7139" strokeWidth={3} fill="var(--background-color-peach)" isAnimationActive={motionAllowed()} activeDot={{ r: 6 }} />
       </AreaChart>
     </Frame>
   );
@@ -65,7 +65,7 @@ export function Distribution({ row }: { row: Row }) {
         <Tooltip {...tip} />
         <Bar name="Keywords" dataKey="count" radius={[3, 3, 0, 0]} isAnimationActive={motionAllowed()}>
           {data.map((d, i) => (
-            <Cell key={d.band} fill={i < 2 ? "#ff7139" : "#14243a"} />
+            <Cell key={d.band} fill={i < 2 ? "#ff7139" : "var(--color-ink)"} />
           ))}
         </Bar>
       </BarChart>
@@ -81,7 +81,7 @@ export function Acquisition({ data }: { data: readonly Row[] }) {
         <XAxis dataKey="month" {...axis} />
         <YAxis {...axis} />
         <Tooltip {...tip} />
-        <Bar name="Gained" dataKey="gained" fill="#14243a" isAnimationActive={motionAllowed()} />
+        <Bar name="Gained" dataKey="gained" fill="var(--color-ink)" isAnimationActive={motionAllowed()} />
         <Bar name="Lost" dataKey="lost" fill="#ff7139" isAnimationActive={motionAllowed()} />
       </BarChart>
     </Frame>
@@ -96,7 +96,7 @@ export function Visibility({ data }: { data: readonly Row[] }) {
         <XAxis dataKey="month" {...axis} />
         <YAxis {...axis} unit="%" />
         <Tooltip {...tip} />
-        <Line name="Visibility %" dataKey="visibility" type="monotone" stroke="#14243a" strokeWidth={3} dot={{ r: 3, fill: "#ff7139", stroke: "#ff7139" }} isAnimationActive={motionAllowed()} />
+        <Line name="Visibility %" dataKey="visibility" type="monotone" stroke="var(--color-ink)" strokeWidth={3} dot={{ r: 3, fill: "#ff7139", stroke: "#ff7139" }} isAnimationActive={motionAllowed()} />
       </LineChart>
     </Frame>
   );
@@ -112,14 +112,14 @@ export function Movement({ keywords }: { keywords: readonly Keyword[] }) {
   return (
     <Frame height={300} label={`Largest position changes: ${data.map((d) => `${d.keyword} ${d.change > 0 ? "up" : "down"} ${Math.abs(d.change)}`).join(", ")}`}>
       <BarChart data={data} layout="vertical" margin={{ left: 0, right: 12 }}>
-        <CartesianGrid stroke="#e4e1d7" horizontal={false} />
+        <CartesianGrid stroke="var(--color-line)" horizontal={false} />
         <XAxis type="number" {...axis} />
         <YAxis type="category" dataKey="keyword" width={150} {...axis} tickFormatter={(v: string) => (v.length > 22 ? `${v.slice(0, 21)}…` : v)} />
         <Tooltip {...tip} />
-        <ReferenceLine x={0} stroke="#14243a" />
+        <ReferenceLine x={0} stroke="var(--color-ink)" />
         <Bar name="Positions gained" dataKey="change" isAnimationActive={motionAllowed()}>
           {data.map((d) => (
-            <Cell key={d.keyword} fill={d.change > 0 ? "#1c7a52" : "#ff7139"} />
+            <Cell key={d.keyword} fill={d.change > 0 ? "var(--color-good)" : "#ff7139"} />
           ))}
         </Bar>
       </BarChart>

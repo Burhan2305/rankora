@@ -28,7 +28,7 @@ const quote = (
     <p className="text-xs text-slate-ink">stylejournal.example / hosting-at-home</p>
     <p className="serif mt-3 text-2xl leading-relaxed">
       For everyday hosting, stoneware is forgiving. Our readers often ask how to look after it, and this{" "}
-      <mark className="bg-peach px-1 text-navy underline decoration-orange decoration-2 underline-offset-4">plain guide to caring for glazed ceramics</mark> answers most of it.
+      <mark className="bg-peach px-1 text-ink underline decoration-orange decoration-2 underline-offset-4">plain guide to caring for glazed ceramics</mark> answers most of it.
     </p>
     <p className="mt-4 border-t border-line pt-3 text-sm text-slate-ink">The link sits where a reader would want it. That is what makes it contextual.</p>
   </div>
@@ -66,7 +66,7 @@ export default function LinkBuilding() {
       </PageHero>
 
       {blocks.map((b, i) => (
-        <section key={b.id} className={cn("py-20 lg:py-24", i % 3 === 1 && "bg-white", i % 3 === 2 && "bg-peach")}>
+        <section key={b.id} className={cn("py-14 lg:py-16", i % 3 === 1 && "bg-white", i % 3 === 2 && "bg-peach")}>
           <div className="wrap grid items-center gap-12 lg:grid-cols-2 lg:gap-20">
             <Reveal className={cn(i % 2 === 1 && "lg:order-2")}>
               <h2 className="display h-l">{b.title}</h2>
@@ -80,14 +80,14 @@ export default function LinkBuilding() {
         </section>
       ))}
 
-      <section className="bg-navy py-24 text-white">
+      <section className="bg-navy py-16 text-white">
         <div className="wrap">
           <Heading dark title="From research to monitoring" text="Select a stage to see what happens and what you get from it." />
           <LinkPipeline />
         </div>
       </section>
 
-      <section className="py-24">
+      <section className="py-16">
         <div className="wrap grid gap-12 lg:grid-cols-2">
           <Reveal>
             <h2 className="display h-l">What we won&apos;t do</h2>

@@ -44,7 +44,7 @@ export function LinkNetwork() {
             style={{ left: `${(n.x / 520) * 100}%`, top: `${(n.y / 390) * 100}%` }}
             className={cn(
               "absolute w-24 -translate-x-1/2 -translate-y-1/2 rounded-[4px] border px-2 py-1.5 text-center text-xs leading-tight font-semibold transition-colors sm:w-36 sm:py-2.5 sm:text-sm",
-              on === i ? "border-orange bg-white text-navy" : "border-white/30 bg-navy-2 text-white",
+              on === i ? "border-orange bg-orange text-navy" : "border-white/30 bg-navy-2 text-white",
             )}
           >
             {n.label}

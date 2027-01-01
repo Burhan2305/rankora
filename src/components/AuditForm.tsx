@@ -81,7 +81,7 @@ export function AuditForm() {
             {scores.map((s) => (
               <li key={s.key} className="border border-line p-4">
                 <p className="flex items-baseline justify-between gap-3"><span className="font-bold">{s.label} score</span><span className="text-3xl font-extrabold"><CountUp to={s.score} /></span></p>
-                <div className="mt-2 h-2 bg-line"><div className={cn("bar-grow h-full", s.score < 65 ? "bg-orange" : "bg-navy")} style={{ width: `${s.score}%` }} /></div>
+                <div className="mt-2 h-2 bg-line"><div className={cn("bar-grow h-full", s.score < 65 ? "bg-orange" : "bg-ink")} style={{ width: `${s.score}%` }} /></div>
                 <p className="mt-2 text-sm text-slate-ink">{s.score < 65 ? "Needs attention" : s.score < 80 ? "Room to improve" : "In good shape"}</p>
               </li>
             ))}

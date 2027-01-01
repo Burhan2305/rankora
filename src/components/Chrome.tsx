@@ -6,6 +6,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { motionAllowed } from "@/lib/motion";
+import { ThemeToggle } from "./ThemeToggle";
 import { Button, cn } from "./ui";
 
 const services = [
@@ -65,14 +66,14 @@ export function Header() {
   }, [menu]);
 
   const item = (active: boolean) =>
-    cn("relative py-2 text-[0.95rem] font-medium transition-colors hover:text-rust", active && "text-rust");
+    cn("draw-link relative py-1 text-[0.95rem] font-medium hover:text-rust", active && "text-rust");
   const inServices = services.some((s) => path === s.href);
 
   return (
     <header className="sticky top-0 z-50 border-b border-line bg-cream">
       <div className="wrap flex h-[4.5rem] items-center justify-between gap-6">
         <Logo />
-        <nav aria-label="Main" className="hidden items-center gap-7 lg:flex">
+        <nav aria-label="Main" className="hidden items-center gap-4 whitespace-nowrap lg:flex xl:gap-7">
           <Link href="/" aria-current={path === "/" ? "page" : undefined} className={item(path === "/")}>
             Home
           </Link>
@@ -96,7 +97,7 @@ export function Header() {
                   initial={motionAllowed() ? { opacity: 0, y: -6 } : false}
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, transition: { duration: 0.12 } }}
-                  className="absolute top-full left-1/2 w-[22rem] -translate-x-1/2 pt-3"
+                  className="absolute top-full left-1/2 w-[22rem] whitespace-normal -translate-x-1/2 pt-3"
                 >
                   <ul className="sheet p-2 shadow-sheet">
                     {services.map((s) => (
@@ -118,10 +119,13 @@ export function Header() {
             </Link>
           ))}
         </nav>
-        <div className="ml-auto hidden sm:block lg:ml-0">
-          <Button href="/audit" className="min-h-11 px-5 py-2 whitespace-nowrap">
-            Get an SEO Audit
-          </Button>
+        <div className="ml-auto flex items-center gap-3 lg:ml-0">
+          <ThemeToggle />
+          <div className="hidden sm:block">
+            <Button href="/audit" className="min-h-11 px-5 py-2 whitespace-nowrap">
+              Get an SEO Audit
+            </Button>
+          </div>
         </div>
         <button type="button" className="-mr-2 p-2 lg:hidden" aria-label={menu ? "Close menu" : "Open menu"} aria-expanded={menu} onClick={() => setMenu((m) => !m)}>
           {menu ? <X aria-hidden /> : <Menu aria-hidden />}
@@ -169,7 +173,7 @@ export function Footer() {
             <ul className="mt-4 space-y-2.5 text-mist">
               {(list as { href: string; label: string }[]).map((l) => (
                 <li key={l.href}>
-                  <Link href={l.href} className="hover:text-orange">
+                  <Link href={l.href} className="draw-link pb-0.5 hover:text-orange">
                     {l.label}
                   </Link>
                 </li>

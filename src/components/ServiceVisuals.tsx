@@ -63,7 +63,7 @@ export function SnippetEditor() {
       </label>
       <div className="mt-4 rounded-[4px] bg-cream p-4">
         <p className="text-xs text-slate-ink">yourstore.example › dinnerware</p>
-        <p className="truncate text-lg font-semibold text-[#1a46a8]">{title || "Untitled page"}</p>
+        <p className="truncate text-lg font-semibold text-[#1a46a8] dark:text-[#8ab4f8]">{title || "Untitled page"}</p>
         <p className="line-clamp-2 text-sm break-words text-slate-ink">{desc || "No description provided."}</p>
       </div>
       <ul className="mt-4 space-y-1.5 text-sm">
@@ -85,7 +85,7 @@ const profiles = {
   "Competitor A": [["Relevant editorial", 58], ["Directories and listings", 18], ["Partners and suppliers", 15], ["Low relevance", 9]],
   "Competitor B": [["Relevant editorial", 41], ["Directories and listings", 33], ["Partners and suppliers", 12], ["Low relevance", 14]],
 } as const;
-const tones = ["bg-orange", "bg-navy", "bg-slate", "bg-mist"];
+const tones = ["bg-orange", "bg-ink", "bg-slate", "bg-mist"];
 
 export function ProfileCompare() {
   return (
@@ -134,7 +134,7 @@ export function TopicCluster() {
         ))}
       </div>
       <div key={on} className="page-in mt-6 grid items-center gap-x-8 sm:grid-cols-[1fr_auto_1.4fr]">
-        <p className="rounded-[4px] bg-peach p-4 text-center font-bold text-navy">
+        <p className="rounded-[4px] bg-peach p-4 text-center font-bold text-ink">
           Pillar page
           <span className="serif block text-2xl">{clusters[on].hub}</span>
         </p>

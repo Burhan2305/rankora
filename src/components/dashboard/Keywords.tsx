@@ -108,7 +108,7 @@ export function Keywords({ all, onAdd, onRemove }: { all: readonly Keyword[]; on
                   <td>
                     <span className="flex items-center gap-2">
                       <span className="w-6">{k.difficulty}</span>
-                      <span aria-hidden className="h-1.5 w-20 bg-line"><span className={cn("block h-full", k.difficulty >= 55 ? "bg-orange" : "bg-navy")} style={{ width: `${k.difficulty}%` }} /></span>
+                      <span aria-hidden className="h-1.5 w-20 bg-line"><span className={cn("block h-full", k.difficulty >= 55 ? "bg-orange" : "bg-ink")} style={{ width: `${k.difficulty}%` }} /></span>
                     </span>
                   </td>
                   <td className="text-right">

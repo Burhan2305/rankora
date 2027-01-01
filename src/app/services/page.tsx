@@ -47,7 +47,7 @@ export default function Services() {
         ))}
       </PageHero>
       {sections.map((s, i) => (
-        <section key={s.id} id={s.id} className={cn("scroll-mt-20 py-20 lg:py-28", i % 2 ? "bg-white" : "")}>
+        <section key={s.id} id={s.id} className={cn("scroll-mt-20 py-14 lg:py-16", i % 2 ? "bg-white" : "")}>
           <div className="wrap grid gap-12 lg:grid-cols-[1.1fr_1fr] lg:gap-20">
             <div className="min-w-0">
               <Reveal>

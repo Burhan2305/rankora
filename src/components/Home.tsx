@@ -2,63 +2,77 @@
 
 import { ArrowUpRight } from "lucide-react";
 import Link from "next/link";
-import { useRef, useState } from "react";
+import { type CSSProperties, useRef, useState } from "react";
 import { cases, expertise, process4 } from "@/lib/content";
 import { gsap, useMotion } from "@/lib/motion";
+import { ExpertiseVisual } from "./ExpertiseVisual";
 import { Spark } from "./Spark";
 import { cn, Reveal } from "./ui";
 
+const delay = (ms: number) => ({ "--d": `${ms}ms` }) as CSSProperties;
+
 export function HeroTitle() {
-  const ref = useRef<HTMLHeadingElement>(null);
-  useMotion(ref, () => {
-    gsap.from("[data-word]", { yPercent: 110, duration: 1.1, stagger: 0.14, ease: "expo.out" });
-  });
   return (
-    <h1 ref={ref} className="display text-[clamp(2.75rem,0.6rem+11vw,6rem)] whitespace-nowrap lg:text-[clamp(4.2rem,0.5rem+6vw,6.6rem)]">
-      {["Get Found.", "Get Chosen.", "Grow."].map((w, i) => (
-        <span key={w} className="block overflow-hidden pb-[0.08em]">
-          <span data-word className={cn("block", i === 2 && "text-orange")}>
+    <h1 aria-label="Get Found. Get Chosen. Grow." className="display text-[clamp(2.75rem,0.6rem+11vw,6rem)] whitespace-nowrap lg:text-[clamp(4.4rem,0.5rem+6.4vw,7.5rem)]">
+      {["Get Found.", "Get Chosen."].map((w, i) => (
+        <span key={w} aria-hidden className="block overflow-hidden pb-[0.08em]">
+          <span className="rise-line block" style={delay(i * 130)}>
             {w}
           </span>
         </span>
       ))}
+      <span aria-hidden className="block pb-[0.08em] text-orange">
+        {[..."Grow."].map((c, i) => (
+          <span key={i} className="grow-letter inline-block" style={delay(420 + i * 90)}>
+            {c}
+          </span>
+        ))}
+      </span>
     </h1>
   );
 }
 
+/** Runs through the six disciplines by itself; pointing at or tabbing into it holds it on one. */
 export function Expertise() {
   const [on, setOn] = useState(0);
+  const current = expertise[on];
   return (
-    <div className="mt-14 grid gap-10 lg:grid-cols-[1.35fr_1fr]">
-      <ul className="border-t border-navy">
+    <div className="group/list mt-10 grid gap-10 lg:mt-8 lg:grid-cols-[1fr_1.5fr] lg:gap-14">
+      <ul className="border-t border-line lg:flex lg:flex-col">
         {expertise.map((s, i) => (
-          <li key={s.name} className="border-b border-line">
+          <li key={s.name} className="relative border-b border-line lg:flex-1">
             <Link
               href={s.href}
               onPointerEnter={() => setOn(i)}
               onFocus={() => setOn(i)}
-              className={cn("group flex items-center justify-between gap-6 py-5 transition-[padding,background-color] duration-300 lg:py-6", on === i && "lg:bg-peach lg:px-5")}
+              className={cn("group flex h-full items-center justify-between gap-6 py-4 transition-[padding,color] duration-400 ease-out lg:py-3", on === i ? "lg:pl-4" : "lg:text-slate-ink")}
             >
               <span>
-                <span className="h-m block">{s.name}</span>
-                <span className="mt-1.5 block text-slate-ink lg:hidden">{s.text}</span>
+                <span className="block text-xl leading-tight font-bold tracking-tight">{s.name}</span>
+                <span className="mt-1 block text-slate-ink lg:sr-only">{s.text}</span>
               </span>
-              <ArrowUpRight aria-hidden className="size-7 shrink-0 text-rust transition-transform duration-300 group-hover:-translate-y-1 group-hover:translate-x-1" />
+              <ArrowUpRight aria-hidden className={cn("size-5 shrink-0 text-rust transition-[translate,opacity] duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5", on !== i && "lg:opacity-40")} />
             </Link>
+            {on === i && <span aria-hidden onAnimationEnd={() => setOn((i + 1) % expertise.length)} className="timer absolute -bottom-px left-0 hidden h-0.5 w-full origin-left bg-orange group-focus-within/list:[animation-play-state:paused] group-hover/list:[animation-play-state:paused] lg:block" />}
           </li>
         ))}
       </ul>
-      <div aria-live="polite" className="hidden self-start rounded-[6px] bg-navy p-9 text-white lg:sticky lg:top-28 lg:block">
-        <div key={on} className="page-in">
-          <p className="serif text-3xl leading-snug text-peach">{expertise[on].text}</p>
-          <p className="mt-10 text-sm text-mist">Typical outputs</p>
-          <ul className="mt-3 border-t border-white/20">
-            {expertise[on].outputs.split(", ").map((o) => (
-              <li key={o} className="border-b border-white/20 py-3 font-semibold first-letter:uppercase">
-                {o}
-              </li>
-            ))}
-          </ul>
+      {/* Repeats what the list already says, so it is hidden from screen readers. */}
+      <div aria-hidden className="hidden overflow-hidden rounded-[10px] bg-navy text-white shadow-sheet lg:block">
+        <div key={on} className="flex h-full flex-col">
+          <div className="mx-auto w-full max-w-[35rem] px-6 pt-6">
+            <ExpertiseVisual index={on} />
+          </div>
+          <div className="page-in mt-auto border-t border-white/15 px-7 py-5">
+            <p className="serif text-xl leading-snug text-peach">{current.text}</p>
+            <p className="mt-3 flex flex-wrap gap-2 text-sm font-semibold">
+              {current.outputs.split(", ").map((o) => (
+                <span key={o} className="rounded-full border border-white/25 px-3 py-1">
+                  {o[0].toUpperCase() + o.slice(1)}
+                </span>
+              ))}
+            </p>
+          </div>
         </div>
       </div>
     </div>
@@ -71,15 +85,15 @@ export function Process() {
     gsap.fromTo("[data-track]", { scaleX: 0 }, { scaleX: 1, ease: "none", scrollTrigger: { trigger: ref.current, start: "top 80%", end: "bottom 60%", scrub: 0.5 } });
   });
   return (
-    <ol ref={ref} className="relative mt-16 grid gap-10 md:grid-cols-4 md:gap-8">
+    <ol ref={ref} className="relative mt-10 grid gap-8 md:grid-cols-4 md:gap-8">
       <li aria-hidden className="absolute top-0 right-0 left-0 hidden h-1 bg-line md:block">
         <span data-track className="block h-full origin-left bg-orange" />
       </li>
       {process4.map((p, i) => (
         <li key={p.title} className="border-l-4 border-orange pl-5 md:border-l-0 md:pt-9 md:pl-0">
           <Reveal delay={i * 90}>
-            <span className="serif text-4xl text-rust">{String(i + 1).padStart(2, "0")}</span>
-            <h3 className="h-m mt-3">{p.title}</h3>
+            <span className="serif text-3xl text-rust">{String(i + 1).padStart(2, "0")}</span>
+            <h3 className="h-m mt-2">{p.title}</h3>
             <p className="mt-3 text-slate-ink">{p.text}</p>
           </Reveal>
         </li>

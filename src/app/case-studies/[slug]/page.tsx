@@ -23,7 +23,7 @@ export default async function CasePage({ params }: Props) {
   return (
     <>
       <section className="bg-navy text-white">
-        <div className="wrap py-16 lg:py-24">
+        <div className="wrap py-16 lg:py-16">
           <Link href="/case-studies" className="text-sm text-mist underline underline-offset-4 hover:text-orange">All case studies</Link>
           <p className="mt-8"><span className="bg-orange px-2 py-1 text-sm font-bold text-navy">Fictional portfolio concept with illustrative data</span></p>
           <h1 className="display h-xl mt-5">{c.title}</h1>
@@ -31,21 +31,21 @@ export default async function CasePage({ params }: Props) {
           <p className="mt-5 text-mist">{c.sector}. {c.business}.</p>
         </div>
       </section>
-      <section className="wrap grid gap-12 py-20 lg:grid-cols-2">
+      <section className="wrap grid gap-12 py-14 lg:grid-cols-2">
         <Reveal><h2 className="h-m">Business challenge</h2><p className="lede mt-4">{c.challenge}</p></Reveal>
         <Reveal delay={90}>
           <h2 className="h-m">Strategy</h2>
           <ol className="mt-4 border-t border-navy">{c.strategy.map((s, i) => <li key={s} className="flex gap-4 border-b border-line py-4"><span className="serif text-2xl text-rust">{i + 1}</span>{s}</li>)}</ol>
         </Reveal>
       </section>
-      <section className="bg-peach py-20">
+      <section className="bg-peach py-14">
         <div className="wrap">
           <h2 className="display h-l">SEO work performed</h2>
           <p className="mt-3">In this concept scenario.</p>
           <dl className="mt-8 border-t border-navy">{c.work.map(([t, d]) => <div key={t} className="grid gap-1 border-b border-navy/20 py-5 md:grid-cols-[14rem_1fr]"><dt className="text-xl font-bold">{t}</dt><dd>{d}</dd></div>)}</dl>
         </div>
       </section>
-      <section className="wrap grid gap-12 py-20 lg:grid-cols-[1.5fr_1fr]">
+      <section className="wrap grid gap-12 py-14 lg:grid-cols-[1.5fr_1fr]">
         <div className="min-w-0"><CaseDashboard item={c} /></div>
         <div>
           <h2 className="h-m">Lessons learned</h2>

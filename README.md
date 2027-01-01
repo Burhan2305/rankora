@@ -10,6 +10,7 @@ A website concept for a fictional SEO and link-building agency, with an interact
 
 ## Features
 
+- Live 3D hero drawn on canvas, with light and dark mode
 - Interactive SEO reporting dashboard with keyword search and filters
 - Backlink monitor
 - Publication explorer for link building and guest posting

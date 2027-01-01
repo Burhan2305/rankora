@@ -2,13 +2,17 @@ import type { Metadata, Viewport } from "next";
 import { Newsreader, Schibsted_Grotesk } from "next/font/google";
 import { Footer, Header } from "@/components/Chrome";
 import "./globals.css";
+import { ButtonFx } from "@/components/ButtonFx";
 import { SmoothScroll } from "@/components/SmoothScroll";
 
 const display = Schibsted_Grotesk({ subsets: ["latin"], variable: "--font-display-face", display: "swap" });
 const serif = Newsreader({ subsets: ["latin"], style: ["italic"], variable: "--font-serif-face", display: "swap" });
 
-/** Runs before first paint: motion on unless the visitor prefers reduced motion; ?motion=on|off overrides for the session. */
-const boot = `(function(){try{var d=document.documentElement,q=new URLSearchParams(location.search).get('motion');if(q==='on'||q==='off')sessionStorage.setItem('rankora-motion',q);var s=sessionStorage.getItem('rankora-motion');var r=matchMedia('(prefers-reduced-motion: reduce)').matches;if(s==='on'||(s!=='off'&&!r))d.classList.add('motion')}catch(e){}})();`;
+/**
+ * Runs before first paint. Motion is on for every visitor (the owner's choice, as on the portfolio); ?motion=off turns it off for the session.
+ * The theme is the visitor's saved choice, else their system's.
+ */
+const boot = `(function(){try{var d=document.documentElement,q=new URLSearchParams(location.search).get('motion');if(q==='on'||q==='off')sessionStorage.setItem('rankora-motion',q);if(sessionStorage.getItem('rankora-motion')!=='off')d.classList.add('motion');var t=localStorage.getItem('rankora-theme');if(t?t==='dark':matchMedia('(prefers-color-scheme: dark)').matches)d.classList.add('dark')}catch(e){}})();`;
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://rankora.example"),
@@ -28,6 +32,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       </head>
       <body>
         <SmoothScroll />
+        <ButtonFx />
         <a href="#main" className="sr-only z-[100] rounded bg-orange px-4 py-2 font-semibold focus:not-sr-only focus:fixed focus:top-3 focus:left-3">
           Skip to content
         </a>

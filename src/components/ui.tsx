@@ -15,23 +15,33 @@ type ButtonProps = {
   className?: string;
 } & React.ButtonHTMLAttributes<HTMLButtonElement>;
 
+// --fill is the colour the three bars bring in on hover.
 const variants = {
-  primary: "bg-orange text-navy hover:bg-navy hover:text-white",
-  navy: "bg-navy text-white hover:bg-orange hover:text-navy",
-  outline: "border border-navy text-navy hover:bg-navy hover:text-white",
-  light: "border border-white/40 text-white hover:bg-white hover:text-navy",
+  primary: "bg-orange text-navy [--fill:var(--color-navy)] hover:text-white dark:[--fill:#fff] dark:hover:text-navy",
+  navy: "bg-navy text-white [--fill:#fff] hover:text-navy",
+  outline: "border border-navy text-ink [--fill:var(--color-ink)] hover:text-cream",
+  light: "border border-white/40 text-white [--fill:#fff] hover:text-navy",
 };
 
 export function Button({ children, href, variant = "primary", className, type = "button", ...rest }: ButtonProps) {
   const cls = cn(
-    "group inline-flex min-h-12 items-center justify-center gap-3 rounded-[4px] px-6 py-3 text-[0.95rem] font-semibold transition-colors duration-300 disabled:cursor-not-allowed disabled:opacity-60",
+    "btn group relative isolate inline-flex min-h-12 items-center justify-center gap-3 overflow-hidden rounded-[4px] px-6 py-3 text-[0.95rem] font-semibold disabled:cursor-not-allowed disabled:opacity-60",
     variants[variant],
     className,
   );
   const inner = (
     <>
+      {/* The logo's three bars rise one after another and fill the button. */}
+      <span aria-hidden className="absolute -inset-px -z-10 flex">
+        {["delay-0", "delay-75", "delay-150"].map((d) => (
+          <i key={d} className={cn("-mr-px flex-1 origin-bottom scale-y-0 bg-(--fill) transition-[scale] duration-400 ease-out group-hover:scale-y-100 group-disabled:hidden", d)} />
+        ))}
+      </span>
       {children}
-      <ArrowRight aria-hidden className="size-4 shrink-0 transition-transform duration-300 group-hover:translate-x-1" />
+      <span aria-hidden className="relative size-4 shrink-0 overflow-hidden">
+        <ArrowRight className="absolute inset-0 size-4 transition-[translate] duration-400 ease-out group-hover:translate-x-full" />
+        <ArrowRight className="absolute inset-0 size-4 -translate-x-full transition-[translate] duration-400 ease-out group-hover:translate-x-0" />
+      </span>
     </>
   );
   return href ? (
@@ -105,7 +115,7 @@ export function CountUp({ to, decimals = 0, suffix = "" }: { to: number; decimal
 export function PageHero({ title, lede, children, aside }: { title: ReactNode; lede: string; children?: ReactNode; aside?: ReactNode }) {
   return (
     <section className="border-b border-line">
-      <div className={cn("wrap grid items-end gap-12 py-16 lg:py-24", aside ? "lg:grid-cols-[1.15fr_1fr]" : "")}>
+      <div className={cn("wrap grid items-end gap-12 py-16 lg:py-16", aside ? "lg:grid-cols-[1.15fr_1fr]" : "")}>
         <div>
           <h1 className="display h-l max-w-4xl">{title}</h1>
           <p className="lede mt-6 text-slate-ink">{lede}</p>
@@ -144,8 +154,8 @@ export function Faq({ items }: { items: readonly (readonly [string, string])[] }
 
 export function FinalCta({ title = "Let's build your search advantage.", text = "Tell us where your business is today and what you want search to do for it." }) {
   return (
-    <section className="bg-orange text-navy">
-      <Reveal className="wrap grid gap-10 py-20 lg:grid-cols-[1.4fr_1fr] lg:items-end lg:py-28">
+    <section className="on-orange bg-orange text-navy">
+      <Reveal className="wrap grid gap-10 py-14 lg:grid-cols-[1.4fr_1fr] lg:items-end lg:py-16">
         <h2 className="display h-xl">{title}</h2>
         <div>
           <p className="lede">{text}</p>

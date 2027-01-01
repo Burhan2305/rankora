@@ -18,7 +18,7 @@ export function LinkPipeline() {
   const [on, setOn] = useState(0);
   return (
     <div className="mt-14">
-      <div role="tablist" aria-label="Link building process" className="grid grid-cols-2 gap-px bg-white/20 sm:grid-cols-3 lg:grid-cols-6">
+      <div role="tablist" aria-label="Link building process" className="grid grid-cols-2 gap-px bg-mist/25 sm:grid-cols-3 lg:grid-cols-6">
         {stages.map(([n], i) => (
           <button key={n} role="tab" type="button" aria-selected={on === i} aria-controls="stage-panel" onClick={() => setOn(i)} className={cn("relative px-4 pt-5 pb-6 text-left font-bold transition-colors", on === i ? "bg-orange text-navy" : "bg-navy-2 hover:bg-navy")}>
             <span className="serif block text-2xl">{i + 1}</span>

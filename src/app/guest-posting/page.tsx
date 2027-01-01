@@ -40,7 +40,7 @@ export default function GuestPosting() {
         <Button href="/contact?service=Guest+Posting" variant="outline">Enquire</Button>
       </PageHero>
 
-      <section className="py-24">
+      <section className="py-16">
         <div className="wrap">
           <Heading title="How guest posting works" text="The placement process, from the first conversation to a live article. Timelines depend on each editor." />
           <ol className="mt-12 border-t border-navy">
@@ -57,7 +57,7 @@ export default function GuestPosting() {
         </div>
       </section>
 
-      <section className="bg-navy py-24 text-white">
+      <section className="bg-navy py-16 text-white">
         <div className="wrap grid gap-x-16 gap-y-12 md:grid-cols-2">
           {standards.map(([t, d]) => (
             <Reveal key={t} className="border-t-2 border-orange pt-6">
@@ -68,14 +68,14 @@ export default function GuestPosting() {
         </div>
       </section>
 
-      <section id="explorer" className="scroll-mt-20 py-24">
+      <section id="explorer" className="scroll-mt-20 py-16">
         <div className="wrap">
           <Heading title="Publication opportunity explorer" text="Filter sample opportunities, read each one's requirements and save a shortlist." />
           <Explorer />
         </div>
       </section>
 
-      <section className="bg-peach py-24">
+      <section className="bg-peach py-16">
         <div className="wrap grid gap-12 lg:grid-cols-[1fr_1.3fr]">
           <Reveal><h2 className="display h-l">How we evaluate a publication</h2><p className="lede mt-5">Six questions, asked before any pitch. A popular third-party score can&apos;t answer them.</p></Reveal>
           <dl className="grid gap-px bg-navy/20 sm:grid-cols-2">
@@ -84,7 +84,7 @@ export default function GuestPosting() {
         </div>
       </section>
 
-      <section className="py-24">
+      <section className="py-16">
         <div className="wrap grid gap-12 lg:grid-cols-[1fr_1.6fr]">
           <h2 className="display h-l">Common questions</h2>
           <Faq items={[

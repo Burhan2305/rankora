@@ -72,7 +72,7 @@ export function Dashboard() {
             <Panel title="Organic traffic trend" note={`Monthly organic sessions, last ${range} months`}><Traffic data={data} /></Panel>
             <div className="grid gap-5 lg:grid-cols-2">
               <Panel title="Keyword ranking distribution" note={`Keywords by position band, ${last.month}`}><Distribution row={last} /></Panel>
-              <Panel title="Backlink acquisition" note="Gained (navy) and lost (orange) each month"><Acquisition data={data} /></Panel>
+              <Panel title="Backlink acquisition" note="Lost links in orange, gained links beside them"><Acquisition data={data} /></Panel>
               <Panel title="Search visibility" note="Share of tracked demand the site appears for"><Visibility data={data} /></Panel>
               <Panel title="Keyword position changes" note="Largest moves since the previous check. Green is up."><Movement keywords={keywords} /></Panel>
             </div>

@@ -8,7 +8,7 @@ export default function Audit() {
   return (
     <>
       <section className="bg-peach">
-        <div id="audit-tool" className="wrap grid scroll-mt-20 gap-12 py-16 lg:grid-cols-[1fr_1.35fr] lg:py-24">
+        <div id="audit-tool" className="wrap grid scroll-mt-20 gap-12 py-16 lg:grid-cols-[1fr_1.35fr] lg:py-16">
           <div>
             <h1 className="display h-l">See where your search work could start</h1>
             <p className="lede mt-6">Tell us about your site and goal. You&apos;ll get a demonstration report in a few seconds.</p>
@@ -20,7 +20,7 @@ export default function Audit() {
           <div className="min-w-0"><AuditForm /></div>
         </div>
       </section>
-      <section className="wrap grid gap-12 py-24 lg:grid-cols-[1fr_1.6fr]">
+      <section className="wrap grid gap-12 py-16 lg:grid-cols-[1fr_1.6fr]">
         <h2 className="display h-l">About this audit</h2>
         <Faq items={[
           ["Is this a real audit of my website?", "No. The scores are simulated from what you type. Your website is not crawled and no third-party tool or search engine is contacted."],
